@@ -1,0 +1,36 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Связаться с администратором{% endblock %}
+
+{% block content %}
+
+<style>
+    .form-group {
+        padding-left: 315px;
+        padding-top: 15px;
+        width: 70px;
+        color: white;
+
+    }
+    .display-4 {
+       padding-left: 315px;
+       padding-top: 55px;
+    }
+    #ch {
+       margin-left: 22px;
+    }
+
+</style>
+
+<div>
+    <h1 style="color:orange" class="display-4">Связь с администратором</h1>
+    <h5 style="color:white; padding-left: 315px; padding-top: 15px;" >Чтобы получить возможность создавать собственные тесты, подайте заявку администратору:</h5>
+    <form method="post" class="mt-4">
+        {% csrf_token %}
+        <div class="form-group">
+            {{ form.as_p }}
+        </div>
+        <button type="submit" id="ch" class="btn btn-warning">Отправить</button>
+    </form>
+</div>
+{% endblock %}

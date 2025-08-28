@@ -1,0 +1,9 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Тесты{% endblock %}
+
+{% block content %}
+{% for test in tests %}
+    <li><a href="{% url 'take_test' test.id %}">{{ test.name }}</a></li>
+{% endfor %}
+{% endblock %}

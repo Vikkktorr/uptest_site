@@ -1,0 +1,39 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+
+<style>
+  .reg {
+  padding-left: 305px;
+        padding-top: 30px;
+
+
+  }
+</style>
+
+<div style="padding-top: 30px;" class="form-section container mt-3  d-flex">
+    <div>
+    <h2>Регистрация</h2>
+  <form method="post">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+    {% for field in form %}
+        <p class="form-label">{{ field.label }}</p>
+        <p>{{ field }}</p>
+        {% if field.errors %}
+            <ul class="alert alert-danger">
+                {{ field.errors }}
+            </ul>
+        {% endif %}
+    {% endfor %}
+    <button type="submit" class="btn btn-outline-warning">Зарегистрироваться</button>
+</form>
+    </div>
+</div>
+{% endblock %}

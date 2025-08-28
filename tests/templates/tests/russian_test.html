@@ -1,0 +1,40 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Тесты по русскому языку{% endblock %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+{% block content %}
+
+<style>
+    main .features {
+    float: left;
+    color: #fff;
+    margin-top: 75px;
+    text-align: center;
+    width: 75%;
+}
+
+
+main .row {
+    color: #fff;
+    margin-top: 30px;
+    margin-left: 45px;
+    text-align: left;
+}
+</style>
+<h2 style="padding-top: 30px; margin-left: 330px;">Тесты по русскому языку</h2>
+<div class="container">
+    <div class="row">
+        {% for test in tests %}
+        <div style="color:white" class="col-12 mb-4">
+            <div class="card">
+                <div style="color:white" class="card-body">
+                    <h5 style="color:orange" class="card-title">{{ test.name }}</h5>
+                    <p class="card-text">Дисциплина: {{ test.discipline.name }}</p>
+                    <a href="{% url 'take_test' test.id %}" class="btn btn-warning">Пройти тест</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

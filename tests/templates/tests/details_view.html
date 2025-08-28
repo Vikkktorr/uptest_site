@@ -1,0 +1,25 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Русский язык{% endblock %}
+
+{% block content %}
+    <div class="features">
+        <h1>{{ testo.name }}</h1>
+
+ {% for test in tests %}
+        <h2>{{ test.name }}</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% for question in test.question_set.all %}
+                <p>{{ question.question_text }}</p>
+                {% for choice in question.choice_set.all %}
+                    <input type="radio" id="choice{{ choice.id }}" name="question{{ question.id }}" value="{{ choice.id }}">
+                    <label for="choice{{ choice.id }}">{{ choice.choice_text }}</label><br>
+                {% endfor %}
+                <br>
+            {% endfor %}
+            <button type="submit">Отправить</button>
+        </form>
+    {% endfor %}
+    </div>
+{% endblock %}

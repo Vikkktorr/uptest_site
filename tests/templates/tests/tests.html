@@ -1,0 +1,21 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Тесты{% endblock %}
+
+{% block content %}
+    <div class="features">
+        <h1>Тест по предмету</h1>
+    {% for el in test %}
+        <div class="alert alert-warning">
+            <h3>{{ el.name }}</h3>
+        </div>
+    {% endfor %}
+
+    {% for el in test2 %}
+        <div class="alert alert-warning">
+            <h3>{{ el.name }}</h3>
+        </div>
+    {% endfor %}
+
+    </div>
+{% endblock %}

@@ -1,0 +1,7 @@
+.form-check-input {
+    background-color: red; /* Цвет радио-кнопок */
+}
+
+.text-danger {
+    color: red; /* Цвет текста меток радио-кнопок */
+}
